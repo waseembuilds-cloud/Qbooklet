@@ -188,8 +188,32 @@
       .workflow-step small { max-width: 152px; margin-top: 6px; color: var(--muted); font-size: .75rem; line-height: 1.55; }
       .workflow-step.active small { color: #24352b; }
       .workflow-current { min-height: 24px; margin: 22px 0 0; color: #53645a; font-size: .82rem; text-align: center; }
-      .workflow-proof { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 31px; padding: 14px 18px; border: 1px solid #dcefe0; border-radius: 9px; background: #f0f8f1; color: #20352a; font-size: .89rem; font-weight: 680; text-align: center; }
-      .workflow-proof svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green-dark); }
+      .workflow-proof {
+        position: relative; overflow: hidden; display: grid; grid-template-columns: .9fr 1.1fr;
+        align-items: center; gap: clamp(25px, 5vw, 65px); margin-top: 34px;
+        padding: clamp(25px, 4vw, 43px); border: 1px solid rgba(255,255,255,.1);
+        border-radius: 13px; background: var(--navy); color: #f7fbf8; text-align: left;
+      }
+      .workflow-proof::after { position: absolute; top: -150px; right: -85px; width: 340px; height: 340px; border: 1px solid rgba(53,208,87,.16); border-radius: 50%; box-shadow: 0 0 0 35px rgba(19,165,56,.025); pointer-events: none; content: ""; }
+      .workflow-story-copy, .workflow-story { position: relative; z-index: 1; }
+      .story-eyebrow { color: #62dc7a; font-size: .68rem; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
+      .workflow-story-copy h3 { max-width: 430px; margin: 12px 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.08; letter-spacing: -.05em; }
+      .workflow-story-copy > p { max-width: 440px; margin: 12px 0 0; color: #bbc9c0; font-size: .86rem; line-height: 1.65; }
+      .story-promise { display: flex; align-items: flex-start; gap: 10px; margin-top: 19px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); color: #f2faf3; font-size: .85rem; font-weight: 720; line-height: 1.5; }
+      .story-promise svg { width: 19px; height: 19px; flex: 0 0 auto; margin-top: 1px; color: #62dc7a; }
+      .workflow-story { display: grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items: center; }
+      .story-stage { min-height: 155px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 15px; border: 1px solid rgba(255,255,255,.13); border-radius: 9px; background: rgba(255,255,255,.055); }
+      .story-stage-icon { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(99,220,123,.22); border-radius: 8px; background: rgba(19,165,56,.13); color: #70df86; }
+      .story-stage-icon svg { width: 19px; height: 19px; }
+      .story-stage-label { margin-top: 13px; color: #9eaea4; font-size: .57rem; font-weight: 740; letter-spacing: .08em; text-transform: uppercase; }
+      .story-stage strong { margin-top: 4px; color: #f7fbf8; font-size: .97rem; }
+      .story-stage small { margin-top: 5px; color: #afbeb5; font-size: .65rem; line-height: 1.5; }
+      .story-stage--confirm { border-color: rgba(83,220,111,.45); background: linear-gradient(145deg, rgba(20,143,53,.28), rgba(255,255,255,.055)); }
+      .story-stage--confirm .story-stage-icon { border-color: rgba(112,223,134,.4); background: #149b37; color: white; }
+      .story-connector { position: relative; height: 2px; background: rgba(255,255,255,.16); }
+      .story-connector::after { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #58d973; box-shadow: 0 0 10px rgba(88,217,115,.55); animation: story-travel 2.8s ease-in-out infinite; content: ""; }
+      .story-connector:nth-of-type(4)::after { animation-delay: 1.4s; }
+      @keyframes story-travel { 0% { left: 0; opacity: .4; } 45%,65% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: .4; } }
 
       /* Feature cards */
       .features-section { padding: 76px 0 91px; background: #fbfcfb; }
@@ -411,7 +435,19 @@
         .workflow-step strong { align-self: end; margin-top: 0; font-size: .88rem; }
         .workflow-step small { max-width: none; margin-top: 3px; font-size: .75rem; }
         .workflow-current { margin: 15px 0 0; text-align: left; }
-        .workflow-proof { justify-content: flex-start; margin-top: 20px; font-size: .78rem; text-align: left; }
+        .workflow-proof { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; padding: 24px 19px; }
+        .workflow-story-copy h3 { font-size: 1.8rem; }
+        .workflow-story-copy > p { font-size: .8rem; }
+        .story-promise { font-size: .79rem; }
+        .workflow-story { grid-template-columns: 1fr; gap: 0; }
+        .story-stage { min-height: auto; display: grid; grid-template-columns: 39px 1fr; grid-template-rows: auto auto; column-gap: 11px; padding: 12px; }
+        .story-stage-icon { grid-row: 1 / span 3; }
+        .story-stage-label { align-self: end; margin-top: 0; }
+        .story-stage strong { margin-top: 3px; }
+        .story-stage small { margin-top: 3px; }
+        .story-connector { width: 2px; height: 18px; margin-left: 31px; }
+        .story-connector::after { top: 0; left: -3px; animation-name: story-travel-vertical; }
+        @keyframes story-travel-vertical { 0% { top: 0; opacity: .4; } 45%,65% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: .4; } }
         .features-section { padding: 58px 0 63px; }
         .features-top { grid-template-columns: 1fr; gap: 4px; }
         .features-top .section-copy { max-width: 500px; margin-top: 13px; }
@@ -579,9 +615,37 @@
             </button>
           </div>
           <p class="workflow-current" id="workflow-description" aria-live="polite" aria-atomic="true">Tell QBooklet what you want to get done.</p>
-          <div class="workflow-proof">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 16 4v5c0 4.1-2.7 7-6 9-3.3-2-6-4.9-6-9V4l6-2Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 9.5 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Nothing posts until you confirm the reviewed draft.
+        <div class="workflow-proof" data-reveal>
+          <div class="workflow-story-copy">
+            <span class="story-eyebrow">Control stays with you</span>
+            <h3>A draft is a suggestion. The final say is yours.</h3>
+            <p>QBooklet helps prepare the entry. You review the details, make any changes, and decide whether to confirm.</p>
+            <div class="story-promise">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 16 4v5c0 4.1-2.7 7-6 9-3.3-2-6-4.9-6-9V4l6-2Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 9.5 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Nothing posts until you confirm the reviewed draft.</span>
+            </div>
+          </div>
+          <div class="workflow-story" aria-label="QBooklet drafts, you review, then you confirm">
+            <div class="story-stage">
+              <span class="story-stage-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M9 12h7M9 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="story-stage-label">QBooklet prepares</span>
+              <strong>Draft</strong>
+              <small>A starting point, ready for your eyes.</small>
+            </div>
+            <span class="story-connector" aria-hidden="true"></span>
+            <div class="story-stage">
+              <span class="story-stage-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5M8 10.8h5.5M8 13.5h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="story-stage-label">Your turn</span>
+              <strong>Review</strong>
+              <small>Check the details and edit as needed.</small>
+            </div>
+            <span class="story-connector" aria-hidden="true"></span>
+            <div class="story-stage story-stage--confirm">
+              <span class="story-stage-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="story-stage-label">Only when ready</span>
+              <strong>Confirm</strong>
+              <small>Your confirmation is the final step.</small>
+            </div>
           </div>
         </div>
       </section>

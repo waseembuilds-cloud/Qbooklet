@@ -3,54 +3,1022 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Qbooklet is coming soon.">
-    <title>Qbooklet | Coming soon</title>
+    <meta name="theme-color" content="#071713">
+    <meta name="description" content="A clearer way to work with QuickBooks. Ask, draft, review, and confirm with QBooklet.">
+    <title>QBooklet — QuickBooks workflows, made clearer</title>
     <style>
-      * { box-sizing: border-box; }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        background: #f7f8fc;
-        color: #17213a;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        text-align: center;
+      :root {
+        color-scheme: light;
+        --ink: #101d1a;
+        --muted: #65726d;
+        --green: #13a538;
+        --green-dark: #087c2a;
+        --mint: #eaf6ed;
+        --line: #e6ebe7;
+        --paper: #fff;
+        --navy: #071713;
+        --navy-soft: #0c211b;
+        --shadow: 0 18px 50px rgba(8, 29, 21, .11);
+        --page-width: 1160px;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
       }
 
-      main { max-width: 38rem; }
-
-      .brand {
-        margin: 0 0 1.5rem;
-        color: #4f46e5;
-        font-size: 1rem;
-        font-weight: 750;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: var(--paper); }
+      body, button, a { font-family: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; text-decoration: none; }
+      button { color: inherit; }
+      svg { display: block; }
+      .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 9px;
+        color: var(--green-dark); font-size: .73rem; font-weight: 780;
+        letter-spacing: .12em; text-transform: uppercase;
       }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2.5rem, 8vw, 4.5rem);
-        letter-spacing: -0.05em;
-        line-height: 1.05;
+      .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+      .section-heading { max-width: 670px; margin: 13px 0 0; font-size: clamp(2rem, 4.3vw, 3.35rem); line-height: 1.06; letter-spacing: -.055em; }
+      .section-copy { max-width: 590px; margin: 16px 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+      .button {
+        min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+        padding: 0 19px; border: 1px solid transparent; border-radius: 9px;
+        background: var(--green); color: #fff; font-size: .88rem; font-weight: 720;
+        transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
       }
+      .button:hover { transform: translateY(-2px); background: #0e922f; box-shadow: 0 10px 24px rgba(19, 165, 56, .22); }
+      .button:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #82df99; outline-offset: 3px; }
+      .button svg { width: 16px; height: 16px; }
+      .button--outline { border-color: rgba(255,255,255,.32); background: transparent; color: #fff; }
+      .button--outline:hover { background: rgba(255,255,255,.09); box-shadow: none; }
+      .button--light { background: #fff; color: var(--ink); }
+      .button--light:hover { background: #eff8f1; }
 
-      .message {
-        margin: 1.25rem 0 0;
-        color: #536078;
-        font-size: 1.125rem;
-        line-height: 1.6;
+      /* Header and hero */
+      .hero-shell {
+        position: relative; overflow: hidden; min-height: 690px; color: #f8fbf8;
+        background:
+          radial-gradient(ellipse at 77% 48%, rgba(12, 118, 51, .25), transparent 35%),
+          radial-gradient(ellipse at 16% 10%, rgba(28, 63, 49, .24), transparent 35%),
+          var(--navy);
+      }
+      .hero-shell::before {
+        position: absolute; inset: auto -12% -280px 39%; height: 470px;
+        border: 1px solid rgba(38, 182, 72, .24); border-radius: 50%;
+        transform: rotate(-15deg); content: "";
+      }
+      .hero-shell::after {
+        position: absolute; top: 110px; right: 3%; width: 390px; height: 390px;
+        border: 1px solid rgba(26, 179, 61, .32); border-radius: 50%;
+        box-shadow: 0 0 0 34px rgba(19,165,56,.025), 0 0 0 68px rgba(19,165,56,.02);
+        pointer-events: none; content: "";
+      }
+      .site-header { position: absolute; z-index: 20; top: 0; right: 0; left: 0; transition: background .25s, box-shadow .25s; }
+      .site-header.is-scrolled { position: fixed; background: rgba(7, 23, 19, .94); box-shadow: 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(14px); }
+      .nav-row { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+      .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #fff; font-size: 1.15rem; font-weight: 770; letter-spacing: -.045em; }
+      .brand-mark {
+        width: 34px; height: 34px; display: grid; place-items: center;
+        border-radius: 10px; background: var(--green); color: #fff;
+        box-shadow: 0 5px 16px rgba(19,165,56,.25);
+      }
+      .brand-mark svg { width: 22px; height: 22px; }
+      .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
+      .nav-links a { position: relative; color: rgba(255,255,255,.76); font-size: .82rem; font-weight: 560; transition: color .2s; }
+      .nav-links a::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: #43d667; transform: scaleX(0); transform-origin: left; transition: transform .2s; content: ""; }
+      .nav-links a:hover, .nav-links a.is-active { color: #fff; }
+      .nav-links a.is-active::after, .nav-links a:hover::after { transform: scaleX(1); }
+      .nav-cta { min-height: 40px; padding-inline: 15px; font-size: .8rem; }
+      .menu-toggle { display: none; width: 43px; height: 43px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; background: transparent; color: white; }
+      .menu-toggle svg { width: 21px; height: 21px; }
+      .hero {
+        position: relative; z-index: 1; min-height: 690px;
+        display: grid; grid-template-columns: minmax(0, .9fr) minmax(450px, 1.1fr);
+        align-items: center; gap: 26px; padding-top: 84px; padding-bottom: 65px;
+      }
+      .hero-copy { position: relative; z-index: 2; padding-bottom: 15px; }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 9px; padding: 8px 11px;
+        border: 1px solid rgba(76,220,105,.42); border-radius: 7px;
+        background: rgba(18,165,55,.09); color: #8be69f; font-size: .74rem; font-weight: 650;
+      }
+      .hero-tag span { width: 7px; height: 7px; border-radius: 50%; background: #51d86d; box-shadow: 0 0 12px #51d86d; }
+      .hero h1 { max-width: 620px; margin: 23px 0 0; font-size: clamp(3rem, 5.3vw, 5.05rem); line-height: .99; letter-spacing: -.065em; }
+      .hero h1 em { color: #50dc68; font-style: normal; }
+      .hero-copy > p { max-width: 480px; margin: 20px 0 0; color: #b6c3bd; font-size: 1.08rem; line-height: 1.65; }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
+      .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: #a7b5ae; font-size: .78rem; }
+      .hero-note svg { width: 16px; height: 16px; color: #5dde79; }
+      .hero-visual { position: relative; z-index: 1; min-width: 0; min-height: 450px; display: flex; align-items: center; justify-content: center; perspective: 1300px; }
+      .hero-glow { position: absolute; width: 72%; height: 54%; border-radius: 50%; background: rgba(17, 146, 54, .23); filter: blur(70px); }
+      .browser-window {
+        position: relative; width: min(100%, 590px); min-height: 347px; overflow: hidden;
+        border: 1px solid rgba(255,255,255,.18); border-radius: 13px;
+        background: #101c20; box-shadow: 0 36px 80px rgba(0,0,0,.4);
+        transform: rotateY(-7deg) rotateX(2deg); animation: float-window 7s ease-in-out infinite;
+      }
+      .browser-bar { height: 32px; display: flex; align-items: center; gap: 5px; padding: 0 11px; border-bottom: 1px solid rgba(255,255,255,.08); background: #172326; }
+      .browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: #55655f; }
+      .browser-address { width: 38%; height: 14px; margin: 0 auto; border-radius: 4px; background: rgba(255,255,255,.06); }
+      .qb-app { min-height: 314px; display: grid; grid-template-columns: 123px 1fr; }
+      .qb-sidebar { padding: 16px 10px; border-right: 1px solid rgba(255,255,255,.07); background: #101a1d; }
+      .qb-wordmark { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; color: #e8efeb; font-size: .62rem; font-weight: 750; }
+      .qb-wordmark b { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #20b847; color: white; font-size: .65rem; }
+      .qb-nav-item { display: flex; align-items: center; gap: 8px; margin: 4px 0; padding: 8px 7px; border-radius: 5px; color: #9ba9a4; font-size: .6rem; }
+      .qb-nav-item.active { background: #20302d; color: white; }
+      .qb-nav-item i { width: 11px; height: 11px; border: 1px solid currentColor; border-radius: 3px; }
+      .qb-main { min-width: 0; padding: 17px 17px 14px; }
+      .qb-main-top { display: flex; align-items: center; justify-content: space-between; color: #f3f6f4; font-size: .74rem; font-weight: 680; }
+      .qb-main-top small { color: #7e8d86; font-size: .55rem; font-weight: 500; }
+      .qb-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; }
+      .qb-summary-card { min-width: 0; padding: 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: rgba(255,255,255,.025); }
+      .qb-summary-card small { display: block; overflow: hidden; color: #8c9a94; font-size: .5rem; text-overflow: ellipsis; white-space: nowrap; }
+      .qb-summary-card b { display: block; margin-top: 7px; color: #e9f1eb; font-size: .75rem; }
+      .qb-table { margin-top: 18px; }
+      .qb-table-head, .qb-row { display: grid; grid-template-columns: 1.35fr 1fr .75fr; gap: 10px; align-items: center; }
+      .qb-table-head { padding: 0 6px 7px; border-bottom: 1px solid rgba(255,255,255,.08); color: #788780; font-size: .5rem; }
+      .qb-row { min-height: 31px; padding: 0 6px; border-bottom: 1px solid rgba(255,255,255,.045); color: #bdc9c2; font-size: .55rem; }
+      .qb-row .amount { color: #e3ebe5; text-align: right; }
+      .qb-row .status { color: #7cbd8a; }
+      .assistant-card {
+        position: absolute; right: -2px; bottom: 13px; width: min(270px, 63%);
+        padding: 14px; border: 1px solid rgba(10,28,20,.1); border-radius: 12px;
+        background: #fff; color: #13201a; box-shadow: 0 21px 55px rgba(0,0,0,.3);
+        animation: assistant-arrive .9s .25s both cubic-bezier(.2,.8,.2,1);
+      }
+      .assistant-head { display: flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 760; }
+      .assistant-head .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
+      .assistant-head .brand-mark svg { width: 16px; height: 16px; }
+      .assistant-head .live { margin-left: auto; color: #10a138; font-size: .59rem; font-weight: 650; }
+      .assistant-message { margin: 13px 0 0 23px; padding: 10px; border-radius: 7px 7px 2px 7px; background: #eff5ef; color: #34443b; font-size: .63rem; line-height: 1.5; }
+      .assistant-progress { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #65746b; font-size: .58rem; }
+      .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: dot-pulse 1.2s ease-in-out infinite; }
+      .draft-preview { margin-top: 10px; padding: 9px; border: 1px solid #e6ece6; border-radius: 7px; background: #fbfdfb; }
+      .draft-preview small { color: #738078; font-size: .52rem; }
+      .draft-line { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; color: #34443b; font-size: .58rem; }
+      .draft-line strong { color: #15241b; font-weight: 680; }
+      .draft-confirm { display: flex; align-items: center; gap: 6px; margin-top: 9px; color: #087c2a; font-size: .57rem; font-weight: 720; }
+      .draft-confirm svg { width: 13px; height: 13px; }
+      .draft-preview.is-complete { border-color: #bce3c3; background: #f2fbf3; }
+      .draft-preview.is-complete .draft-confirm { color: #056d24; }
+      .hero-caption { position: absolute; right: 3px; bottom: -8px; color: rgba(223,235,227,.56); font-size: .62rem; }
+      .hero-cut { position: absolute; right: -7%; bottom: -122px; left: -7%; height: 170px; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: #fff; }
+      @keyframes float-window { 0%,100% { transform: rotateY(-7deg) rotateX(2deg) translateY(0); } 50% { transform: rotateY(-5deg) rotateX(2deg) translateY(-8px); } }
+      @keyframes assistant-arrive { from { opacity: 0; transform: translate(17px, 12px) scale(.97); } to { opacity: 1; transform: translate(0,0) scale(1); } }
+      @keyframes dot-pulse { 50% { opacity: .35; transform: scale(.7); } }
+
+      /* Workflow */
+      .workflow-section { position: relative; z-index: 2; padding: 31px 0 72px; background: #fff; }
+      .center-heading { margin-inline: auto; text-align: center; }
+      .center-heading .section-heading { margin-inline: auto; }
+      .workflow { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 47px; }
+      .workflow-track { position: absolute; top: 31px; right: 9%; left: 9%; height: 2px; background: #e7eee8; }
+      .workflow-track-fill { width: 0%; height: 100%; background: var(--green); transition: width .55s cubic-bezier(.2,.75,.2,1); }
+      .workflow-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 0 9px; border: 0; background: transparent; cursor: pointer; text-align: center; }
+      .step-icon { width: 63px; height: 63px; display: grid; place-items: center; border: 1px solid #e5eee7; border-radius: 50%; background: #f2f8f3; color: #178a37; transition: transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease; }
+      .step-icon svg { width: 25px; height: 25px; }
+      .workflow-step:hover .step-icon { transform: translateY(-3px); }
+      .workflow-step.active .step-icon { transform: scale(1.09); border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 8px 22px rgba(19,165,56,.2); }
+      .workflow-step strong { margin-top: 14px; font-size: .91rem; }
+      .workflow-step small { max-width: 152px; margin-top: 6px; color: var(--muted); font-size: .75rem; line-height: 1.55; }
+      .workflow-step.active small { color: #24352b; }
+      .workflow-current { min-height: 24px; margin: 22px 0 0; color: #53645a; font-size: .82rem; text-align: center; }
+      .workflow-proof { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 31px; padding: 14px 18px; border: 1px solid #dcefe0; border-radius: 9px; background: #f0f8f1; color: #20352a; font-size: .89rem; font-weight: 680; text-align: center; }
+      .workflow-proof svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--green-dark); }
+
+      /* Feature cards */
+      .features-section { padding: 76px 0 91px; background: #fbfcfb; }
+      .features-top { display: grid; grid-template-columns: .78fr 1.5fr; align-items: end; gap: 60px; }
+      .features-top .section-copy { max-width: 430px; margin-bottom: 4px; }
+      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 34px; }
+      .feature-card {
+        position: relative; min-height: 205px; overflow: hidden; padding: 20px;
+        border: 1px solid var(--line); border-radius: 10px; background: #fff;
+        box-shadow: 0 5px 15px rgba(21,46,31,.025);
+        transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+      }
+      .feature-card:hover, .feature-card:focus-within { transform: translateY(-4px); border-color: #a9d8b2; box-shadow: 0 16px 35px rgba(18,74,34,.09); }
+      .feature-topline { display: flex; align-items: center; justify-content: space-between; }
+      .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #e8efe9; border-radius: 9px; background: #f5faf6; color: #1b7f36; transition: transform .4s ease, background .3s ease; }
+      .feature-icon svg { width: 20px; height: 20px; }
+      .feature-card:hover .feature-icon { transform: rotate(-7deg) scale(1.06); background: #e8f6eb; }
+      .feature-index { color: #a4b0a7; font-size: .65rem; font-weight: 700; }
+      .feature-card h3 { margin: 14px 0 0; font-size: 1rem; letter-spacing: -.02em; }
+      .feature-card p { max-width: 295px; margin: 6px 0 0; color: var(--muted); font-size: .79rem; line-height: 1.55; }
+      .mini-scene { position: absolute; right: 19px; bottom: 16px; left: 19px; height: 34px; display: flex; align-items: end; gap: 5px; opacity: .82; }
+      .mini-scene span { display: block; border-radius: 3px 3px 0 0; background: #dcefe0; }
+      .scene-sales span:nth-child(1) { width: 19%; height: 10px; }
+      .scene-sales span:nth-child(2) { width: 30%; height: 18px; background: #c8e8ce; }
+      .scene-sales span:nth-child(3) { width: 23%; height: 25px; background: #a9dbb3; }
+      .scene-sales span:nth-child(4) { width: 19%; height: 32px; background: var(--green); animation: bar-rise 2s ease-in-out infinite alternate; transform-origin: bottom; }
+      .scene-ledger { align-items: center; height: 29px; border-top: 1px solid #edf2ee; }
+      .scene-ledger span { width: 100%; height: 4px; border-radius: 4px; background: #edf2ee; }
+      .scene-ledger span:nth-child(2) { width: 72%; }
+      .scene-ledger span:nth-child(3) { width: 84%; }
+      .scene-ledger::after { position: absolute; top: 3px; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: ledger-drop 2.8s ease-in-out infinite; content: ""; }
+      .scene-doc { align-items: center; }
+      .scene-doc span { width: 30px; height: 27px; border: 1px solid #a9d8b2; border-radius: 3px; background: #f2faf3; }
+      .scene-doc span::after { display: block; width: 16px; height: 2px; margin: 8px auto 0; background: #a9d8b2; box-shadow: 0 5px #a9d8b2; content: ""; }
+      .scene-doc b { width: 55px; height: 2px; background: var(--green); animation: scan 2.5s ease-in-out infinite; }
+      .scene-match { align-items: center; }
+      .scene-match span { width: 43%; height: 22px; border: 1px solid #dcefe0; border-radius: 5px; background: #f5faf6; }
+      .scene-match span:last-child { border-color: #a9d8b2; background: #e9f7ec; }
+      .scene-match i { width: 8px; height: 8px; margin-inline: -7px; border: 2px solid white; border-radius: 50%; background: var(--green); animation: match-pop 2.2s ease-in-out infinite; }
+      .scene-suggestions { align-items: center; }
+      .scene-suggestions span { width: 58px; height: 21px; border: 1px solid #e3eee5; border-radius: 5px; background: #f7fbf7; }
+      .scene-suggestions span:nth-child(2) { border-color: #a9d8b2; background: #ebf8ed; animation: suggest-in 2.5s ease-in-out infinite; }
+      .scene-report { align-items: end; }
+      .scene-report span { width: 12px; height: 10px; }
+      .scene-report span:nth-child(2) { height: 19px; }
+      .scene-report span:nth-child(3) { height: 15px; }
+      .scene-report span:nth-child(4) { height: 29px; background: var(--green); animation: bar-rise 2.4s ease-in-out infinite alternate-reverse; transform-origin: bottom; }
+      @keyframes bar-rise { to { transform: scaleY(.42); } }
+      @keyframes ledger-drop { 0% { transform: translateY(-8px); opacity: 0; } 35%,75% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(15px); opacity: 0; } }
+      @keyframes scan { 0%,100% { transform: translateY(-8px); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
+      @keyframes match-pop { 0%,35%,100% { transform: scale(.65); opacity: .4; } 55%,80% { transform: scale(1); opacity: 1; } }
+      @keyframes suggest-in { 0%,20%,100% { transform: translateX(7px); opacity: .45; } 45%,75% { transform: translateX(0); opacity: 1; } }
+
+      /* Interactive product demo */
+      .demo-section { padding: 30px 0 100px; background: #fbfcfb; }
+      .demo-panel { position: relative; overflow: hidden; padding: 60px; border: 1px solid rgba(255,255,255,.07); border-radius: 17px; background: var(--navy); color: #f5faf6; }
+      .demo-panel::before { position: absolute; top: -240px; right: -170px; width: 590px; height: 590px; border: 1px solid rgba(30,178,61,.19); border-radius: 50%; box-shadow: 0 0 0 50px rgba(21,158,53,.035), 0 0 0 100px rgba(21,158,53,.025); content: ""; }
+      .demo-panel::after { position: absolute; right: -35px; bottom: -180px; width: 430px; height: 430px; border-radius: 50%; background: rgba(16,123,48,.21); filter: blur(35px); content: ""; }
+      .demo-layout { position: relative; z-index: 1; display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: 48px; }
+      .demo-copy .eyebrow { color: #60d778; }
+      .demo-copy h2 { max-width: 420px; margin: 15px 0 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; letter-spacing: -.055em; }
+      .demo-copy > p { max-width: 390px; margin: 16px 0 0; color: #b5c3bb; font-size: .91rem; line-height: 1.65; }
+      .demo-disclaimer { display: flex; gap: 9px; margin-top: 23px; color: #c0cbc4; font-size: .72rem; line-height: 1.5; }
+      .demo-disclaimer svg { width: 16px; height: 16px; flex: 0 0 auto; color: #61d77a; }
+      .prompt-label { display: block; margin: 24px 0 9px; color: #aebdb4; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+      .prompt-list { display: grid; gap: 8px; }
+      .prompt-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 39px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.13); border-radius: 6px; background: rgba(255,255,255,.035); color: #d9e3dc; cursor: pointer; text-align: left; transition: border-color .2s, background .2s; }
+      .prompt-button:hover, .prompt-button[aria-pressed="true"] { border-color: rgba(91,220,119,.6); background: rgba(26,151,55,.12); }
+      .prompt-button span { font-size: .75rem; }
+      .prompt-button svg { width: 14px; height: 14px; flex: 0 0 auto; color: #69d77e; }
+      .sim-window { overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: #101c20; box-shadow: 0 32px 70px rgba(0,0,0,.33); }
+      .sim-top { display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid rgba(255,255,255,.08); background: #14211f; color: #edf4ee; font-size: .7rem; font-weight: 680; }
+      .sim-top small { color: #9caea3; font-size: .58rem; font-weight: 500; }
+      .sim-content { display: grid; grid-template-columns: .86fr 1.14fr; min-height: 338px; }
+      .sim-ledger { padding: 17px 14px; border-right: 1px solid rgba(255,255,255,.08); }
+      .sim-ledger h3 { margin: 0; color: #e7eee8; font-size: .69rem; }
+      .sim-ledger > p { margin: 5px 0 16px; color: #899a90; font-size: .58rem; }
+      .ledger-line { display: flex; justify-content: space-between; gap: 5px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.065); color: #a9b8ae; font-size: .55rem; }
+      .ledger-line span:last-child { color: #e4ede6; white-space: nowrap; }
+      .assistant-sim { padding: 14px; background: #f9fbf9; color: #14221a; }
+      .sim-assistant-head { display: flex; align-items: center; gap: 7px; padding-bottom: 11px; border-bottom: 1px solid #e9eee9; font-size: .7rem; font-weight: 740; }
+      .sim-assistant-head .brand-mark { width: 23px; height: 23px; border-radius: 7px; }
+      .sim-assistant-head .brand-mark svg { width: 15px; height: 15px; }
+      .sim-assistant-head small { margin-left: auto; color: #68786d; font-size: .55rem; font-weight: 550; }
+      .chat-area { min-height: 128px; padding-top: 12px; }
+      .chat-bubble { width: fit-content; max-width: 93%; margin-left: auto; padding: 9px 10px; border-radius: 8px 8px 2px 8px; background: #e8f0f8; color: #273842; font-size: .62rem; line-height: 1.5; }
+      .chat-status { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #718078; font-size: .59rem; }
+      .chat-status .pulse-dot { width: 6px; height: 6px; }
+      .response-card { margin-top: 10px; padding: 10px; border: 1px solid #e2eae3; border-radius: 7px; background: #fff; }
+      .response-card h4 { display: flex; align-items: center; justify-content: space-between; margin: 0; color: #24372b; font-size: .64rem; }
+      .response-card h4 span { color: #0b8d31; font-size: .55rem; font-weight: 700; }
+      .response-card p { margin: 7px 0 0; color: #64746a; font-size: .57rem; line-height: 1.55; }
+      .response-data { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+      .response-data div { padding: 7px; border-radius: 4px; background: #f5f8f5; }
+      .response-data small { display: block; color: #79867e; font-size: .5rem; }
+      .response-data strong { display: block; margin-top: 4px; color: #25372a; font-size: .58rem; }
+      .response-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+      .response-actions button { min-height: 29px; padding: 0 9px; border: 0; border-radius: 5px; background: var(--green); color: white; cursor: pointer; font-size: .56rem; font-weight: 700; transition: background .2s; }
+      .response-actions button:hover { background: var(--green-dark); }
+      .response-actions button:disabled { background: #8ab995; cursor: default; }
+      .response-actions small { color: #829087; font-size: .51rem; }
+      .demo-status { min-height: 18px; margin-top: 7px; color: #0b7d2c; font-size: .57rem; font-weight: 650; }
+
+      /* Use cases and integration */
+      .usecases-section { padding: 92px 0 100px; background: #fff; }
+      .usecases-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 75px; align-items: start; }
+      .usecase-list { border-top: 1px solid var(--line); }
+      .usecase { display: grid; grid-template-columns: 46px 1fr 22px; gap: 15px; align-items: start; padding: 19px 0; border-bottom: 1px solid var(--line); }
+      .usecase-number { color: #99a59d; font-size: .7rem; font-weight: 760; }
+      .usecase h3 { margin: 0; font-size: .98rem; letter-spacing: -.015em; }
+      .usecase p { margin: 5px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+      .usecase svg { width: 17px; height: 17px; color: #4a9b5b; }
+      .integration-section { padding: 27px 0 82px; background: #fff; }
+      .integration-card { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 35px; padding: 39px 45px; border: 1px solid #dfece1; border-radius: 13px; background: linear-gradient(110deg, #f1f8f2, #fbfdfb 70%); }
+      .integration-heading { display: flex; align-items: center; gap: 18px; }
+      .integration-symbol { width: 53px; height: 53px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #cfe7d3; border-radius: 12px; background: #fff; color: #159538; }
+      .integration-symbol svg { width: 29px; height: 29px; }
+      .integration-card h2 { margin: 0; font-size: clamp(1.4rem, 2.3vw, 1.9rem); letter-spacing: -.04em; }
+      .integration-card p { max-width: 550px; margin: 8px 0 0; color: #5e6f63; font-size: .84rem; line-height: 1.6; }
+      .integration-side { padding-left: 30px; border-left: 1px solid #d9e9dc; }
+      .integration-side strong { display: block; font-size: .82rem; }
+      .integration-side span { display: block; margin-top: 7px; color: #65756a; font-size: .75rem; line-height: 1.6; }
+
+      /* Footer */
+      .closing-section { padding: 0 0 66px; background: #fff; }
+      .closing-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 35px; padding: 43px 48px; border-radius: 13px; background: #eaf6ed; }
+      .closing-card::after { position: absolute; top: -115px; right: 23%; width: 220px; height: 220px; border: 1px solid rgba(19,165,56,.15); border-radius: 50%; box-shadow: 0 0 0 27px rgba(19,165,56,.035); content: ""; }
+      .closing-copy { position: relative; z-index: 1; }
+      .closing-copy h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.05em; }
+      .closing-copy p { margin: 8px 0 0; color: #5e7062; font-size: .89rem; line-height: 1.6; }
+      .closing-card .button { position: relative; z-index: 1; flex: 0 0 auto; }
+      .site-footer { padding: 26px 0; background: var(--navy); color: white; }
+      .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+      .footer-brand { display: flex; align-items: center; gap: 14px; }
+      .footer-brand .brand { font-size: 1.04rem; }
+      .footer-divider { width: 1px; height: 28px; background: rgba(255,255,255,.25); }
+      .footer-tagline { color: #afbbb4; font-size: .75rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 21px; }
+      .footer-links a { color: #bdc8c0; font-size: .7rem; transition: color .2s; }
+      .footer-links a:hover { color: white; }
+      .copyright { margin-top: 20px; color: #7f9086; font-size: .65rem; }
+
+      /* Scroll and entrance states */
+      [data-reveal] { opacity: 0; transform: translateY(19px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+      [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+      .feature-card[data-reveal]:nth-child(2), .workflow-step[data-reveal]:nth-child(2) { transition-delay: .07s; }
+      .feature-card[data-reveal]:nth-child(3), .workflow-step[data-reveal]:nth-child(3) { transition-delay: .14s; }
+      .feature-card[data-reveal]:nth-child(4), .workflow-step[data-reveal]:nth-child(4) { transition-delay: .21s; }
+      .feature-card[data-reveal]:nth-child(5), .workflow-step[data-reveal]:nth-child(5) { transition-delay: .28s; }
+      .feature-card[data-reveal]:nth-child(6) { transition-delay: .35s; }
+      .skip-link { position: fixed; z-index: 50; top: 10px; left: 10px; padding: 10px 14px; transform: translateY(-150%); border-radius: 6px; background: #fff; color: #111; }
+      .skip-link:focus { transform: translateY(0); }
+
+      @media (max-width: 900px) {
+        .hero-shell, .hero { min-height: 640px; }
+        .hero { grid-template-columns: minmax(0, .88fr) minmax(350px, 1.12fr); gap: 14px; }
+        .hero h1 { font-size: clamp(2.8rem, 6vw, 4rem); }
+        .hero-visual { min-height: 400px; }
+        .browser-window { transform: scale(.92) rotateY(-5deg); }
+        .features-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+        .demo-panel { padding: 43px 33px; }
+        .demo-layout { grid-template-columns: .8fr 1.2fr; gap: 27px; }
+        .usecases-layout { gap: 42px; }
+      }
+      @media (max-width: 700px) {
+        :root { scroll-padding-top: 72px; }
+        .wrap { width: min(100% - 36px, var(--page-width)); }
+        .hero-shell, .hero { min-height: auto; }
+        .hero-shell { padding-bottom: 74px; }
+        .hero-shell::after { top: 330px; right: -220px; width: 330px; height: 330px; }
+        .nav-row { min-height: 70px; }
+        .brand { font-size: 1.04rem; }
+        .brand-mark { width: 32px; height: 32px; }
+        .nav-cta { display: none; }
+        .menu-toggle { display: inline-flex; }
+        .nav-links {
+          position: absolute; top: 61px; right: 18px; left: 18px;
+          display: none; align-items: stretch; gap: 0; padding: 7px;
+          border: 1px solid rgba(255,255,255,.13); border-radius: 10px;
+          background: rgba(8,27,21,.98); box-shadow: 0 20px 35px rgba(0,0,0,.25);
+        }
+        .nav-links.is-open { display: flex; flex-direction: column; }
+        .nav-links a { padding: 12px; border-radius: 6px; }
+        .nav-links a:hover { background: rgba(255,255,255,.07); }
+        .nav-links a::after { display: none; }
+        .hero { display: flex; flex-direction: column; align-items: stretch; gap: 15px; padding-top: 125px; padding-bottom: 0; }
+        .hero-copy { padding: 0; }
+        .hero h1 { max-width: 540px; margin-top: 19px; font-size: clamp(3rem, 12vw, 4.5rem); }
+        .hero-copy > p { max-width: 460px; margin-top: 15px; font-size: .98rem; }
+        .hero-actions { margin-top: 21px; }
+        .hero-note { margin-top: 15px; }
+        .hero-visual { min-height: 335px; margin: 5px -5px 0; }
+        .browser-window { width: min(100%, 500px); min-height: 285px; transform: none; animation: none; }
+        .qb-app { min-height: 253px; grid-template-columns: 92px 1fr; }
+        .qb-sidebar { padding: 12px 7px; }
+        .qb-wordmark { margin-bottom: 12px; font-size: .52rem; }
+        .qb-nav-item { gap: 5px; padding: 7px 4px; font-size: .51rem; }
+        .qb-main { padding: 13px 11px 10px; }
+        .qb-summary { gap: 5px; margin-top: 10px; }
+        .qb-summary-card { padding: 6px; }
+        .qb-summary-card small { font-size: .43rem; }
+        .qb-summary-card b { margin-top: 5px; font-size: .63rem; }
+        .qb-table { margin-top: 13px; }
+        .qb-table-head, .qb-row { gap: 5px; }
+        .qb-table-head { font-size: .43rem; }
+        .qb-row { min-height: 26px; font-size: .45rem; }
+        .assistant-card { right: 0; bottom: 0; width: min(235px, 65%); padding: 11px; }
+        .hero-caption { right: 0; bottom: -17px; font-size: .55rem; }
+        .hero-cut { bottom: -148px; }
+        .workflow-section { padding: 34px 0 56px; }
+        .section-heading { font-size: clamp(1.9rem, 9vw, 2.8rem); }
+        .section-copy { font-size: .92rem; }
+        .workflow { grid-template-columns: 1fr; gap: 0; margin-top: 29px; }
+        .workflow-track { top: 25px; right: auto; bottom: 25px; left: 25px; width: 2px; height: auto; }
+        .workflow-track-fill { width: 100%; height: 0%; transition: height .55s cubic-bezier(.2,.75,.2,1); }
+        .workflow-step { min-height: 83px; display: grid; grid-template-columns: 51px 1fr; grid-template-rows: auto auto; justify-items: start; align-content: center; column-gap: 17px; padding: 6px 0; text-align: left; }
+        .step-icon { width: 51px; height: 51px; grid-row: 1 / span 2; }
+        .step-icon svg { width: 22px; height: 22px; }
+        .workflow-step strong { align-self: end; margin-top: 0; font-size: .88rem; }
+        .workflow-step small { max-width: none; margin-top: 3px; font-size: .75rem; }
+        .workflow-current { margin: 15px 0 0; text-align: left; }
+        .workflow-proof { justify-content: flex-start; margin-top: 20px; font-size: .78rem; text-align: left; }
+        .features-section { padding: 58px 0 63px; }
+        .features-top { grid-template-columns: 1fr; gap: 4px; }
+        .features-top .section-copy { max-width: 500px; margin-top: 13px; }
+        .feature-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 23px; }
+        .feature-card { min-height: 191px; padding: 15px; }
+        .feature-card h3 { margin-top: 12px; font-size: .9rem; }
+        .feature-card p { font-size: .71rem; }
+        .mini-scene { right: 14px; bottom: 13px; left: 14px; }
+        .demo-section { padding: 12px 0 68px; }
+        .demo-panel { padding: 34px 20px 22px; border-radius: 12px; }
+        .demo-layout { grid-template-columns: 1fr; gap: 24px; }
+        .demo-copy h2 { max-width: 460px; font-size: clamp(2rem, 9vw, 2.8rem); }
+        .demo-copy > p { font-size: .85rem; }
+        .prompt-list { grid-template-columns: 1fr 1fr; }
+        .prompt-button { min-height: 51px; }
+        .prompt-button span { font-size: .67rem; line-height: 1.35; }
+        .sim-content { grid-template-columns: .72fr 1.28fr; min-height: 318px; }
+        .sim-ledger { padding: 14px 9px; }
+        .ledger-line { font-size: .49rem; }
+        .assistant-sim { padding: 11px 9px; }
+        .usecases-section { padding: 61px 0 66px; }
+        .usecases-layout { grid-template-columns: 1fr; gap: 26px; }
+        .integration-section { padding: 0 0 62px; }
+        .integration-card { grid-template-columns: 1fr; gap: 22px; padding: 25px 20px; }
+        .integration-heading { align-items: flex-start; gap: 13px; }
+        .integration-symbol { width: 44px; height: 44px; }
+        .integration-card p { font-size: .78rem; }
+        .integration-side { padding: 18px 0 0; border-top: 1px solid #d9e9dc; border-left: 0; }
+        .closing-section { padding-bottom: 42px; }
+        .closing-card { align-items: flex-start; flex-direction: column; gap: 20px; padding: 29px 23px; }
+        .closing-card .button { width: 100%; }
+        .footer-row { align-items: flex-start; flex-direction: column; gap: 19px; }
+        .footer-links { gap: 16px; }
+      }
+      @media (max-width: 390px) {
+        .feature-grid { grid-template-columns: 1fr; }
+        .feature-card { min-height: 172px; }
+        .prompt-list { grid-template-columns: 1fr; }
+        .hero-actions .button { padding-inline: 13px; font-size: .81rem; }
+        .sim-content { grid-template-columns: .64fr 1.36fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        [data-reveal] { opacity: 1; transform: none; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <p class="brand">Qbooklet</p>
-      <h1>Something new is on its way.</h1>
-      <p class="message">We're working on Qbooklet. Check back soon.</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <div class="wrap nav-row">
+        <a class="brand" href="#top" aria-label="QBooklet home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>QBooklet</span>
+        </a>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="button nav-cta" href="#demo">Explore the demo <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-shell" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero">
+          <div class="hero-copy">
+            <div class="hero-tag"><span></span> A clearer way to work with QuickBooks</div>
+            <h1 id="hero-title">QuickBooks workflows.<br><em>Made clearer.</em></h1>
+            <p>Ask a question, shape a draft, and review the details — all from a simple browser side panel.</p>
+            <div class="hero-actions">
+              <a class="button" href="#demo">Explore the demo <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="button button--outline" href="#how-it-works"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8 6 6 4-6 4V6Z" fill="currentColor"/></svg> See how it works</a>
+            </div>
+            <div class="hero-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 6 2v5c0 4.1-2.7 7-6 9-3.3-2-6-4.9-6-9V4l6-2Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 9.5 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Nothing posts until you confirm the reviewed draft.
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Illustration of the QBooklet review workflow">
+            <div class="hero-glow"></div>
+            <div class="browser-window">
+              <div class="browser-bar"><i></i><i></i><i></i><span class="browser-address"></span></div>
+              <div class="qb-app">
+                <aside class="qb-sidebar" aria-hidden="true">
+                  <div class="qb-wordmark"><b>qb</b> INTUIT quickbooks</div>
+                  <div class="qb-nav-item"><i></i> Dashboard</div>
+                  <div class="qb-nav-item active"><i></i> Transactions</div>
+                  <div class="qb-nav-item"><i></i> Expenses</div>
+                  <div class="qb-nav-item"><i></i> Sales</div>
+                  <div class="qb-nav-item"><i></i> Reports</div>
+                </aside>
+                <div class="qb-main" aria-hidden="true">
+                  <div class="qb-main-top">Transactions <small>Last 30 days⌄</small></div>
+                  <div class="qb-summary">
+                    <div class="qb-summary-card"><small>Income</small><b>$8,420</b></div>
+                    <div class="qb-summary-card"><small>Expenses</small><b>$3,118</b></div>
+                    <div class="qb-summary-card"><small>For review</small><b>4 items</b></div>
+                  </div>
+                  <div class="qb-table">
+                    <div class="qb-table-head"><span>PAYEE</span><span>DESCRIPTION</span><span>AMOUNT</span></div>
+                    <div class="qb-row"><span>Northstar Supply</span><span class="status">For review</span><span class="amount">$184.20</span></div>
+                    <div class="qb-row"><span>Studio Rental Co.</span><span class="status">Categorized</span><span class="amount">$620.00</span></div>
+                    <div class="qb-row"><span>Cloud Services</span><span class="status">For review</span><span class="amount">$48.00</span></div>
+                    <div class="qb-row"><span>Maple Market</span><span class="status">Categorized</span><span class="amount">$92.70</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="assistant-card" aria-hidden="true">
+              <div class="assistant-head">
+                <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                QBooklet <span class="live">● Ready</span>
+              </div>
+              <div class="assistant-message" id="hero-message">Create a purchase for $250 at Amazon Web Services.</div>
+              <div class="assistant-progress"><span class="pulse-dot"></span><span id="hero-progress-text">Preparing a draft for your review</span></div>
+              <div class="draft-preview" id="hero-draft">
+                <small>Purchase draft</small>
+                <div class="draft-line"><span>Payee</span><strong id="hero-payee">Amazon Web Services</strong></div>
+                <div class="draft-line"><span>Amount</span><strong id="hero-amount">$250.00</strong></div>
+                <div class="draft-confirm" id="hero-draft-state"><svg viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Review before confirming</span></div>
+              </div>
+            </div>
+            <span class="hero-caption">Illustrative interface · not a live connection</span>
+          </div>
+        </div>
+        <div class="hero-cut" aria-hidden="true"></div>
+      </section>
+
+      <section class="workflow-section" id="how-it-works" aria-labelledby="workflow-title">
+        <div class="wrap">
+          <div class="center-heading" data-reveal>
+            <span class="eyebrow">How it works</span>
+            <h2 class="section-heading" id="workflow-title">From a request to a reviewed entry</h2>
+          </div>
+          <div class="workflow" role="group" aria-label="QBooklet workflow stages">
+            <div class="workflow-track" aria-hidden="true"><div class="workflow-track-fill"></div></div>
+            <button class="workflow-step active" type="button" aria-pressed="true" data-step="0" data-reveal>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <strong>1. Ask</strong><small>Say what you need in plain language.</small>
+            </button>
+            <button class="workflow-step" type="button" aria-pressed="false" data-step="1" data-reveal>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M9 12h7M9 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <strong>2. Draft</strong><small>QBooklet prepares a draft with details to check.</small>
+            </button>
+            <button class="workflow-step" type="button" aria-pressed="false" data-step="2" data-reveal>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l4.3-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <strong>3. Edit</strong><small>Adjust the draft before moving forward.</small>
+            </button>
+            <button class="workflow-step" type="button" aria-pressed="false" data-step="3" data-reveal>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <strong>4. Review</strong><small>Check every detail yourself.</small>
+            </button>
+            <button class="workflow-step" type="button" aria-pressed="false" data-step="4" data-reveal>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <strong>5. Confirm</strong><small>Nothing proceeds until you confirm.</small>
+            </button>
+          </div>
+          <p class="workflow-current" id="workflow-description" aria-live="polite" aria-atomic="true">Tell QBooklet what you want to get done.</p>
+          <div class="workflow-proof">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 16 4v5c0 4.1-2.7 7-6 9-3.3-2-6-4.9-6-9V4l6-2Z" stroke="currentColor" stroke-width="1.6"/><path d="m7 9.5 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Nothing posts until you confirm the reviewed draft.
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="features-top">
+            <div data-reveal>
+              <span class="eyebrow">Product capabilities</span>
+              <h2 class="section-heading" id="features-title">A more considered way to get work done.</h2>
+            </div>
+            <p class="section-copy" data-reveal>Move through everyday QuickBooks workflows with a clear request, a useful draft, and a human review at the center.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 10 12l4 3 6-8M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">01</span></div>
+              <h3>Sales</h3><p>Create customers, invoices, and payments.</p>
+              <div class="mini-scene scene-sales" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M9 12h7M9 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">02</span></div>
+              <h3>Expenses &amp; ledger</h3><p>Record bills, purchases, and transfers.</p>
+              <div class="mini-scene scene-ledger" aria-hidden="true"><span></span><span></span><span></span></div>
+            </article>
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">03</span></div>
+              <h3>Documents</h3><p>Upload and process checks, statements, and more.</p>
+              <div class="mini-scene scene-doc" aria-hidden="true"><span></span><b></b><span></span></div>
+            </article>
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9A7 7 0 0 1 17 6l3 3M4 15l3 3a7 7 0 0 0 11.5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">04</span></div>
+              <h3>Reconciliation</h3><p>Match and resolve entries with a clearer view.</p>
+              <div class="mini-scene scene-match" aria-hidden="true"><span></span><i></i><span></span></div>
+            </article>
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.7 10.7c.8.6 1.2 1.2 1.2 2.3h5c0-1.1.4-1.7 1.2-2.3A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 19h5M10.2 22h3.6M12 6v3M7 8l2 1M17 8l-2 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">05</span></div>
+              <h3>Suggestions</h3><p>Get smart category and payee suggestions.</p>
+              <div class="mini-scene scene-suggestions" aria-hidden="true"><span></span><span></span><span></span></div>
+            </article>
+            <article class="feature-card" data-reveal>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9h4v10H4ZM10 19V5h4v14h-4ZM16 19v-7h4v7h-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">06</span></div>
+              <h3>Reporting</h3><p>Ask questions and get useful reports.</p>
+              <div class="mini-scene scene-report" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="wrap">
+          <div class="demo-panel">
+            <div class="demo-layout">
+              <div class="demo-copy">
+                <span class="eyebrow">Try the product simulation</span>
+                <h2 id="demo-title">See the workflow take shape.</h2>
+                <p>Choose an example request to see how an instruction can become a draft or an insight ready for your review.</p>
+                <div class="demo-disclaimer"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4M10 6.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>This is a frontend simulation. It does not connect to QuickBooks or create accounting records.</div>
+                <span class="prompt-label">Choose an example</span>
+                <div class="prompt-list" role="group" aria-label="Example requests">
+                  <button class="prompt-button" type="button" data-prompt="purchase" aria-pressed="true"><span>Create a purchase for $250</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button class="prompt-button" type="button" data-prompt="cashflow" aria-pressed="false"><span>Show my cash flow</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button class="prompt-button" type="button" data-prompt="report" aria-pressed="false"><span>Generate a profit and loss report</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button class="prompt-button" type="button" data-prompt="transactions" aria-pressed="false"><span>Review recent transactions</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+
+              <div class="sim-window" aria-label="Interactive QBooklet product simulation">
+                <div class="sim-top"><span>QuickBooks workspace preview</span><small>Illustrative · offline demo</small></div>
+                <div class="sim-content">
+                  <div class="sim-ledger" aria-hidden="true">
+                    <h3>Business overview</h3><p>Example data only</p>
+                    <div class="ledger-line"><span>Cash balance</span><span>$2,971.97</span></div>
+                    <div class="ledger-line"><span>Income</span><span>$8,420.00</span></div>
+                    <div class="ledger-line"><span>Expenses</span><span>$3,118.03</span></div>
+                    <div class="ledger-line"><span>For review</span><span>4 items</span></div>
+                  </div>
+                  <div class="assistant-sim">
+                    <div class="sim-assistant-head">
+                      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                      QBooklet <small>Interactive demo</small>
+                    </div>
+                    <div class="chat-area" aria-live="polite" aria-atomic="true">
+                      <div class="chat-bubble" id="demo-request">Create a purchase for $250</div>
+                      <div class="chat-status" id="demo-processing"><span class="pulse-dot"></span><span>Preparing an example draft…</span></div>
+                    </div>
+                    <div class="response-card" id="demo-response">
+                      <h4><span id="response-title">Purchase draft</span><span id="response-badge">For review</span></h4>
+                      <p id="response-copy">Here is an example purchase draft to review. No record has been created.</p>
+                      <div class="response-data" id="response-data">
+                        <div><small>Payee</small><strong id="response-field-one">Amazon Web Services</strong></div>
+                        <div><small>Amount</small><strong id="response-field-two">$250.00</strong></div>
+                      </div>
+                      <div class="response-actions"><button type="button" id="confirm-demo">Review &amp; confirm demo</button><small>Demo only</small></div>
+                      <div class="demo-status" id="demo-status" role="status"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="usecases-section" id="use-cases" aria-labelledby="usecases-title">
+        <div class="wrap usecases-layout">
+          <div data-reveal>
+            <span class="eyebrow">Made for everyday work</span>
+            <h2 class="section-heading" id="usecases-title">Less friction between the question and the next step.</h2>
+            <p class="section-copy">A guided way to work through common accounting tasks while keeping people in control of what gets reviewed and confirmed.</p>
+          </div>
+          <div class="usecase-list" data-reveal>
+            <article class="usecase"><span class="usecase-number">01</span><div><h3>Turn a request into a purchase draft</h3><p>Start with a plain-language instruction and inspect the details before confirming.</p></div><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+            <article class="usecase"><span class="usecase-number">02</span><div><h3>Get a clearer view of cash flow</h3><p>Ask a question and bring relevant financial information into view.</p></div><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+            <article class="usecase"><span class="usecase-number">03</span><div><h3>Prepare a report to review</h3><p>Request a report such as profit and loss, then check the result.</p></div><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+            <article class="usecase"><span class="usecase-number">04</span><div><h3>Work through recent transactions</h3><p>Bring transaction review into a more guided, understandable workflow.</p></div><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="integration-section" aria-labelledby="integration-title">
+        <div class="wrap">
+          <div class="integration-card" data-reveal>
+            <div>
+              <div class="integration-heading">
+                <span class="integration-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <div><span class="eyebrow">Built for QuickBooks Online</span><h2 id="integration-title">Stay in your workflow.</h2></div>
+              </div>
+              <p>QBooklet is designed as a browser side panel for working alongside QuickBooks Online. Explore the experience here with a clearly labeled simulation.</p>
+            </div>
+            <div class="integration-side">
+              <strong>Your review stays in the loop.</strong>
+              <span>Drafts are for review. Nothing posts until you confirm the reviewed draft.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" id="contact" aria-labelledby="closing-title">
+        <div class="wrap">
+          <div class="closing-card" data-reveal>
+            <div class="closing-copy">
+              <h2 id="closing-title">Work smarter. Close with confidence.</h2>
+              <p>See how a more guided QuickBooks workflow could feel.</p>
+            </div>
+            <a class="button" href="#demo">Explore the demo <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="QBooklet home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>QBooklet</span></a>
+            <span class="footer-divider" aria-hidden="true"></span>
+            <span class="footer-tagline">Work smarter. Close with confidence.</span>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#use-cases">Use cases</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="copyright">© <span id="current-year"></span> QBooklet. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var header = document.getElementById("site-header");
+        var menuButton = document.querySelector(".menu-toggle");
+        var nav = document.getElementById("nav-links");
+        var workflowSteps = Array.prototype.slice.call(document.querySelectorAll(".workflow-step"));
+        var workflowFill = document.querySelector(".workflow-track-fill");
+        var workflowDescription = document.getElementById("workflow-description");
+        var workflowDescriptions = [
+          "Tell QBooklet what you want to get done.",
+          "See a draft take shape from your request.",
+          "Make adjustments before moving forward.",
+          "Check the details before you decide.",
+          "Confirm only when the reviewed draft looks right."
+        ];
+        var activeStep = 0;
+        var workflowTimer;
+        var promptButtons = Array.prototype.slice.call(document.querySelectorAll(".prompt-button"));
+        var currentPrompt = "purchase";
+        var simulationTimer;
+        var simulationData = {
+          purchase: {
+            request: "Create a purchase for $250",
+            title: "Purchase draft",
+            copy: "Example draft for your review. No record has been created.",
+            firstLabel: "Payee",
+            firstValue: "Amazon Web Services",
+            secondLabel: "Amount",
+            secondValue: "$250.00",
+            action: true
+          },
+          cashflow: {
+            request: "Show my cash flow",
+            title: "Cash flow snapshot",
+            copy: "Illustrative summary based on the example figures shown here.",
+            firstLabel: "Cash balance",
+            firstValue: "$2,971.97",
+            secondLabel: "Net movement",
+            secondValue: "+$1,240.00",
+            action: false
+          },
+          report: {
+            request: "Generate a profit and loss report",
+            title: "Profit & loss preview",
+            copy: "Illustrative report preview. Values are sample data, not connected account data.",
+            firstLabel: "Income",
+            firstValue: "$8,420.00",
+            secondLabel: "Expenses",
+            secondValue: "$3,118.03",
+            action: false
+          },
+          transactions: {
+            request: "Review recent transactions",
+            title: "Recent transactions",
+            copy: "Example review list. Select a request to see a draft or insight; no account was accessed.",
+            firstLabel: "For review",
+            firstValue: "4 items",
+            secondLabel: "Latest item",
+            secondValue: "$184.20",
+            action: false
+          }
+        };
+
+        function setHeader() {
+          header.classList.toggle("is-scrolled", window.scrollY > 24);
+        }
+        window.addEventListener("scroll", setHeader, { passive: true });
+        setHeader();
+
+        menuButton.addEventListener("click", function () {
+          var isOpen = menuButton.getAttribute("aria-expanded") === "true";
+          menuButton.setAttribute("aria-expanded", String(!isOpen));
+          menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+          nav.classList.toggle("is-open", !isOpen);
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) {
+            nav.classList.remove("is-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+          }
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && nav.classList.contains("is-open")) {
+            nav.classList.remove("is-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+            menuButton.focus();
+          }
+        });
+
+        function updateWorkflow(index) {
+          activeStep = index;
+          workflowSteps.forEach(function (step, stepIndex) {
+            var active = stepIndex === index;
+            step.classList.toggle("active", active);
+            step.setAttribute("aria-pressed", String(active));
+            if (active) step.setAttribute("aria-current", "step");
+            else step.removeAttribute("aria-current");
+          });
+          workflowDescription.textContent = workflowDescriptions[index];
+          var isMobile = window.matchMedia("(max-width: 700px)").matches;
+          workflowFill.style.width = isMobile ? "100%" : (index * 25) + "%";
+          workflowFill.style.height = isMobile ? (index * 25) + "%" : "100%";
+        }
+        workflowSteps.forEach(function (step) {
+          step.addEventListener("click", function () {
+            updateWorkflow(Number(step.getAttribute("data-step")));
+            if (workflowTimer) window.clearInterval(workflowTimer);
+            if (!reducedMotion) {
+              workflowTimer = window.setInterval(function () {
+                updateWorkflow((activeStep + 1) % workflowSteps.length);
+              }, 2600);
+            }
+          });
+        });
+        window.addEventListener("resize", function () { updateWorkflow(activeStep); }, { passive: true });
+        if (!reducedMotion) {
+          workflowTimer = window.setInterval(function () {
+            updateWorkflow((activeStep + 1) % workflowSteps.length);
+          }, 2600);
+        }
+
+        var revealItems = document.querySelectorAll("[data-reveal]");
+        if ("IntersectionObserver" in window && !reducedMotion) {
+          var revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: .12 });
+          revealItems.forEach(function (item) { revealObserver.observe(item); });
+        } else {
+          revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+        }
+
+        var sectionLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+        var observedSections = sectionLinks.map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+        if ("IntersectionObserver" in window) {
+          var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                sectionLinks.forEach(function (link) {
+                  var active = link.getAttribute("href") === "#" + entry.target.id;
+                  if (active) link.setAttribute("aria-current", "location");
+                  else link.removeAttribute("aria-current");
+                  link.classList.toggle("is-active", active);
+                });
+              }
+            });
+          }, { rootMargin: "-30% 0px -60% 0px" });
+          observedSections.forEach(function (section) { sectionObserver.observe(section); });
+        }
+
+        var demoRequest = document.getElementById("demo-request");
+        var demoProcessing = document.getElementById("demo-processing");
+        var responseTitle = document.getElementById("response-title");
+        var responseBadge = document.getElementById("response-badge");
+        var responseCopy = document.getElementById("response-copy");
+        var responseFieldOne = document.getElementById("response-field-one");
+        var responseFieldTwo = document.getElementById("response-field-two");
+        var responseData = document.getElementById("response-data");
+        var confirmButton = document.getElementById("confirm-demo");
+        var demoStatus = document.getElementById("demo-status");
+
+        function runHeroDemo() {
+          var message = document.getElementById("hero-message");
+          var progress = document.getElementById("hero-progress-text");
+          var draft = document.getElementById("hero-draft");
+          var payee = document.getElementById("hero-payee");
+          var amount = document.getElementById("hero-amount");
+          var draftState = document.querySelector("#hero-draft-state span");
+          var request = "Create a purchase for $250 at Amazon Web Services.";
+          var heroTimer;
+
+          function cycle() {
+            message.textContent = "";
+            progress.textContent = "Listening to your request";
+            payee.textContent = "—";
+            amount.textContent = "—";
+            draftState.textContent = "Preparing a draft";
+            draft.classList.remove("is-complete");
+
+            var character = 0;
+            function typeNext() {
+              if (character < request.length) {
+                character += 1;
+                message.textContent = request.slice(0, character);
+                heroTimer = window.setTimeout(typeNext, 24);
+                return;
+              }
+              progress.textContent = "Preparing a purchase draft";
+              heroTimer = window.setTimeout(function () {
+                payee.textContent = "Amazon Web Services";
+                progress.textContent = "Adding the purchase amount";
+                heroTimer = window.setTimeout(function () {
+                  amount.textContent = "$250.00";
+                  progress.textContent = "Draft ready for your review";
+                  draftState.textContent = "Review the details before confirming";
+                  heroTimer = window.setTimeout(function () {
+                    draft.classList.add("is-complete");
+                    progress.textContent = "Review complete (simulation)";
+                    draftState.textContent = "Confirmed in demo — not posted";
+                    heroTimer = window.setTimeout(cycle, 2600);
+                  }, 1800);
+                }, 900);
+              }, 700);
+            }
+            typeNext();
+          }
+          cycle();
+        }
+
+        function choosePrompt(key) {
+          var choice = simulationData[key];
+          currentPrompt = key;
+          window.clearTimeout(simulationTimer);
+          promptButtons.forEach(function (button) {
+            button.setAttribute("aria-pressed", String(button.getAttribute("data-prompt") === key));
+          });
+          demoRequest.textContent = choice.request;
+          demoProcessing.hidden = false;
+          demoProcessing.querySelector("span:last-child").textContent = "Preparing an example response…";
+          responseTitle.textContent = choice.title;
+          responseBadge.textContent = "Preparing";
+          responseCopy.textContent = "Working through the selected example…";
+          responseFieldOne.textContent = "—";
+          responseFieldTwo.textContent = "—";
+          responseData.querySelectorAll("small")[0].textContent = choice.firstLabel;
+          responseData.querySelectorAll("small")[1].textContent = choice.secondLabel;
+          responseData.hidden = false;
+          confirmButton.hidden = !choice.action;
+          confirmButton.disabled = true;
+          confirmButton.textContent = "Review & confirm demo";
+          demoStatus.textContent = "";
+          simulationTimer = window.setTimeout(function () {
+            if (currentPrompt !== key) return;
+            responseBadge.textContent = choice.action ? "For review" : "Example";
+            responseCopy.textContent = choice.copy;
+            responseFieldOne.textContent = choice.firstValue;
+            responseFieldTwo.textContent = choice.secondValue;
+            demoProcessing.hidden = true;
+            confirmButton.disabled = !choice.action;
+          }, reducedMotion ? 0 : 850);
+        }
+
+        promptButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            choosePrompt(button.getAttribute("data-prompt"));
+          });
+        });
+        confirmButton.addEventListener("click", function () {
+          if (confirmButton.disabled || currentPrompt !== "purchase") return;
+          confirmButton.disabled = true;
+          confirmButton.textContent = "Demo confirmed";
+          responseBadge.textContent = "Demo confirmed";
+          demoStatus.textContent = "Simulation only — no QuickBooks record was created.";
+        });
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        choosePrompt("purchase");
+        if (!reducedMotion) runHeroDemo();
+      }());
+    </script>
   </body>
 </html>

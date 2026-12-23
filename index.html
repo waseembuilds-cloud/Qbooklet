@@ -221,51 +221,78 @@
       .features-top .section-copy { max-width: 430px; margin-bottom: 4px; }
       .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 34px; }
       .feature-card {
-        position: relative; min-height: 205px; overflow: hidden; padding: 20px;
-        border: 1px solid var(--line); border-radius: 10px; background: #fff;
-        box-shadow: 0 5px 15px rgba(21,46,31,.025);
+        position: relative; min-height: 278px; overflow: hidden; padding: 13px;
+        border: 1px solid var(--line); border-radius: 11px; background: #fff;
+        box-shadow: 0 5px 15px rgba(21,46,31,.025); cursor: default;
         transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
       }
-      .feature-card:hover, .feature-card:focus-within { transform: translateY(-4px); border-color: #a9d8b2; box-shadow: 0 16px 35px rgba(18,74,34,.09); }
+      .feature-card:nth-child(1) { --preview-bg: #f0f7f1; }
+      .feature-card:nth-child(2) { --preview-bg: #f4f6f3; }
+      .feature-card:nth-child(3) { --preview-bg: #f1f5fa; }
+      .feature-card:nth-child(4) { --preview-bg: #eff7f2; }
+      .feature-card:nth-child(5) { --preview-bg: #f7f5ef; }
+      .feature-card:nth-child(6) { --preview-bg: #f1f6f2; }
+      .feature-card:hover, .feature-card:focus { transform: translateY(-5px); border-color: #a9d8b2; box-shadow: 0 17px 38px rgba(18,74,34,.11); }
+      .feature-card:focus-visible { outline: 3px solid #82df99; outline-offset: 3px; }
+      .feature-preview { position: relative; height: 112px; overflow: hidden; display: grid; place-items: center; border: 1px solid #e8efe9; border-radius: 8px; background: var(--preview-bg, #f3f8f4); transition: border-color .25s, background .25s; }
+      .feature-preview::before { position: absolute; top: -34px; right: -24px; width: 100px; height: 100px; border: 1px solid rgba(19,165,56,.12); border-radius: 50%; box-shadow: 0 0 0 16px rgba(19,165,56,.025); content: ""; }
+      .feature-card:hover .feature-preview, .feature-card:focus .feature-preview { border-color: #c1e3c7; background: #eef7ef; }
       .feature-topline { display: flex; align-items: center; justify-content: space-between; }
-      .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #e8efe9; border-radius: 9px; background: #f5faf6; color: #1b7f36; transition: transform .4s ease, background .3s ease; }
-      .feature-icon svg { width: 20px; height: 20px; }
-      .feature-card:hover .feature-icon { transform: rotate(-7deg) scale(1.06); background: #e8f6eb; }
-      .feature-index { color: #a4b0a7; font-size: .65rem; font-weight: 700; }
-      .feature-card h3 { margin: 14px 0 0; font-size: 1rem; letter-spacing: -.02em; }
-      .feature-card p { max-width: 295px; margin: 6px 0 0; color: var(--muted); font-size: .79rem; line-height: 1.55; }
-      .mini-scene { position: absolute; right: 19px; bottom: 16px; left: 19px; height: 34px; display: flex; align-items: end; gap: 5px; opacity: .82; }
-      .mini-scene span { display: block; border-radius: 3px 3px 0 0; background: #dcefe0; }
-      .scene-sales span:nth-child(1) { width: 19%; height: 10px; }
-      .scene-sales span:nth-child(2) { width: 30%; height: 18px; background: #c8e8ce; }
-      .scene-sales span:nth-child(3) { width: 23%; height: 25px; background: #a9dbb3; }
-      .scene-sales span:nth-child(4) { width: 19%; height: 32px; background: var(--green); animation: bar-rise 2s ease-in-out infinite alternate; transform-origin: bottom; }
-      .scene-ledger { align-items: center; height: 29px; border-top: 1px solid #edf2ee; }
-      .scene-ledger span { width: 100%; height: 4px; border-radius: 4px; background: #edf2ee; }
-      .scene-ledger span:nth-child(2) { width: 72%; }
-      .scene-ledger span:nth-child(3) { width: 84%; }
-      .scene-ledger::after { position: absolute; top: 3px; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: ledger-drop 2.8s ease-in-out infinite; content: ""; }
-      .scene-doc { align-items: center; }
-      .scene-doc span { width: 30px; height: 27px; border: 1px solid #a9d8b2; border-radius: 3px; background: #f2faf3; }
-      .scene-doc span::after { display: block; width: 16px; height: 2px; margin: 8px auto 0; background: #a9d8b2; box-shadow: 0 5px #a9d8b2; content: ""; }
-      .scene-doc b { width: 55px; height: 2px; background: var(--green); animation: scan 2.5s ease-in-out infinite; }
-      .scene-match { align-items: center; }
-      .scene-match span { width: 43%; height: 22px; border: 1px solid #dcefe0; border-radius: 5px; background: #f5faf6; }
-      .scene-match span:last-child { border-color: #a9d8b2; background: #e9f7ec; }
-      .scene-match i { width: 8px; height: 8px; margin-inline: -7px; border: 2px solid white; border-radius: 50%; background: var(--green); animation: match-pop 2.2s ease-in-out infinite; }
-      .scene-suggestions { align-items: center; }
-      .scene-suggestions span { width: 58px; height: 21px; border: 1px solid #e3eee5; border-radius: 5px; background: #f7fbf7; }
-      .scene-suggestions span:nth-child(2) { border-color: #a9d8b2; background: #ebf8ed; animation: suggest-in 2.5s ease-in-out infinite; }
-      .scene-report { align-items: end; }
-      .scene-report span { width: 12px; height: 10px; }
-      .scene-report span:nth-child(2) { height: 19px; }
-      .scene-report span:nth-child(3) { height: 15px; }
-      .scene-report span:nth-child(4) { height: 29px; background: var(--green); animation: bar-rise 2.4s ease-in-out infinite alternate-reverse; transform-origin: bottom; }
-      @keyframes bar-rise { to { transform: scaleY(.42); } }
-      @keyframes ledger-drop { 0% { transform: translateY(-8px); opacity: 0; } 35%,75% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(15px); opacity: 0; } }
-      @keyframes scan { 0%,100% { transform: translateY(-8px); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
-      @keyframes match-pop { 0%,35%,100% { transform: scale(.65); opacity: .4; } 55%,80% { transform: scale(1); opacity: 1; } }
-      @keyframes suggest-in { 0%,20%,100% { transform: translateX(7px); opacity: .45; } 45%,75% { transform: translateX(0); opacity: 1; } }
+      .feature-icon { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid #e8efe9; border-radius: 8px; background: #f5faf6; color: #1b7f36; transition: transform .4s ease, background .3s ease; }
+      .feature-icon svg { width: 18px; height: 18px; }
+      .feature-card:hover .feature-icon, .feature-card:focus .feature-icon { transform: rotate(-7deg) scale(1.07); background: #e8f6eb; }
+      .feature-index { color: #a4b0a7; font-size: .62rem; font-weight: 700; }
+      .feature-card h3 { margin: 9px 0 0; font-size: .98rem; letter-spacing: -.02em; }
+      .feature-card p { max-width: 295px; margin: 5px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+      .mini-scene { position: relative; z-index: 1; width: 100%; height: 100%; display: grid; place-items: center; }
+      .scene-invoice { width: 74%; padding: 9px 11px; border: 1px solid #e7ece8; border-radius: 6px; background: #fff; box-shadow: 0 7px 17px rgba(24,62,35,.08); transform: translateY(4px) rotate(-1deg); transition: transform .3s ease, box-shadow .3s ease; }
+      .scene-invoice-head, .scene-invoice-row, .scene-invoice-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .scene-invoice-head { color: #728078; font-size: .52rem; }
+      .scene-invoice-head strong { color: #27382d; font-size: .56rem; }
+      .scene-invoice-row { margin-top: 9px; padding-top: 7px; border-top: 1px solid #edf1ed; color: #4a5b50; font-size: .55rem; }
+      .scene-invoice-row b { color: #17241b; font-size: .56rem; }
+      .scene-invoice-foot { margin-top: 7px; color: #748278; font-size: .49rem; }
+      .scene-invoice-foot span:last-child { color: #0c8b30; font-weight: 700; }
+      .feature-card:hover .scene-invoice, .feature-card:focus .scene-invoice { transform: translateY(-2px) rotate(0); box-shadow: 0 12px 23px rgba(24,62,35,.14); }
+      .scene-ledger { width: 82%; padding: 6px 9px; border: 1px solid #e6ece7; border-radius: 6px; background: #fff; box-shadow: 0 6px 16px rgba(24,62,35,.06); }
+      .scene-ledger-head, .scene-ledger-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+      .scene-ledger-head { padding-bottom: 5px; border-bottom: 1px solid #edf1ed; color: #748078; font-size: .49rem; }
+      .scene-ledger-row { min-height: 15px; border-bottom: 1px solid #f0f3f0; color: #526057; font-size: .49rem; }
+      .scene-ledger-row b { color: #26372c; font-size: .49rem; font-weight: 650; }
+      .scene-ledger-row--new { color: #0b8130; opacity: .25; transform: translateX(-8px); transition: opacity .3s, transform .35s; }
+      .feature-card:hover .scene-ledger-row--new, .feature-card:focus .scene-ledger-row--new { opacity: 1; transform: translateX(0); }
+      .scene-file { position: relative; width: 54px; height: 68px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 10px 8px; border: 1px solid #cbd9ce; border-radius: 5px; background: white; box-shadow: 0 7px 17px rgba(24,62,35,.08); transform: rotate(-5deg); transition: transform .35s ease; }
+      .scene-file::before { position: absolute; top: -1px; right: -1px; width: 14px; height: 14px; border-bottom: 1px solid #cbd9ce; border-left: 1px solid #cbd9ce; border-radius: 0 4px 0 3px; background: #edf7ef; content: ""; }
+      .scene-file span { height: 3px; border-radius: 3px; background: #e0e9e1; }
+      .scene-file span:nth-of-type(2) { width: 75%; }
+      .scene-file-tag { position: absolute; right: 15%; bottom: 10px; padding: 5px 7px; border: 1px solid #dbeade; border-radius: 5px; background: #fff; color: #53665a; font-size: .5rem; box-shadow: 0 5px 12px rgba(24,62,35,.06); transition: transform .35s ease; }
+      .scene-scan-line { position: absolute; top: 24px; left: -20%; width: 140%; height: 2px; background: #1ab342; box-shadow: 0 0 8px rgba(26,179,66,.5); opacity: 0; transition: opacity .2s; }
+      .feature-card:hover .scene-file, .feature-card:focus .scene-file { transform: translateY(-2px) rotate(0); }
+      .feature-card:hover .scene-file-tag, .feature-card:focus .scene-file-tag { transform: translateX(-4px); }
+      .feature-card:hover .scene-scan-line, .feature-card:focus .scene-scan-line { opacity: 1; animation: scan-document 1.4s ease-in-out infinite; }
+      .scene-matches { width: 82%; display: grid; gap: 7px; }
+      .scene-match-row { min-height: 28px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid #e5ece6; border-radius: 5px; background: #fff; color: #58675d; font-size: .5rem; transition: transform .35s, border-color .3s, background .3s; }
+      .scene-match-row strong { color: #2e4034; font-size: .52rem; }
+      .scene-match-row--book { transform: translateX(8px); }
+      .feature-card:hover .scene-match-row--book, .feature-card:focus .scene-match-row--book { transform: translateX(0); border-color: #c3e3c9; background: #f4fbf5; }
+      .scene-match-link { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; display: grid; place-items: center; transform: translate(-50%,-50%) scale(.6); border: 2px solid white; border-radius: 50%; background: #15a63a; color: white; opacity: 0; transition: opacity .25s, transform .25s; }
+      .scene-match-link svg { width: 10px; height: 10px; }
+      .feature-card:hover .scene-match-link, .feature-card:focus .scene-match-link { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+      .scene-suggestion-list { width: 78%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+      .scene-suggestion { padding: 6px 9px; border: 1px solid #e2ebe3; border-radius: 5px; background: white; color: #56665b; font-size: .52rem; box-shadow: 0 3px 8px rgba(24,62,35,.035); transition: transform .35s ease, border-color .3s, background .3s, color .3s; }
+      .scene-suggestion:nth-child(2) { transform: translateY(8px); }
+      .scene-suggestion:nth-child(3) { transform: translateY(-6px); }
+      .feature-card:hover .scene-suggestion:nth-child(2), .feature-card:focus .scene-suggestion:nth-child(2) { transform: translateY(-2px); border-color: #b6dfbe; background: #eaf7ed; color: #087c2a; }
+      .feature-card:hover .scene-suggestion:nth-child(3), .feature-card:focus .scene-suggestion:nth-child(3) { transform: translateY(2px); }
+      .scene-chart { width: 74%; height: 84px; padding: 7px 10px 5px; border: 1px solid #e6ece7; border-radius: 6px; background: white; box-shadow: 0 6px 16px rgba(24,62,35,.06); }
+      .scene-chart-head { display: flex; justify-content: space-between; color: #65756a; font-size: .49rem; }
+      .scene-chart svg { width: 100%; height: 55px; overflow: visible; }
+      .scene-chart-grid { fill: none; stroke: #edf1ed; stroke-width: 1; }
+      .scene-chart-bars { fill: #d7eddb; transform: scaleY(.22); transform-origin: bottom; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+      .scene-chart-line { fill: none; stroke: #12a43a; stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .8s ease .1s; }
+      .feature-card:hover .scene-chart-bars, .feature-card:focus .scene-chart-bars { transform: scaleY(1); }
+      .feature-card:hover .scene-chart-line, .feature-card:focus .scene-chart-line { stroke-dashoffset: 0; }
+      @keyframes scan-document { 0% { top: 16px; } 50% { top: 71px; } 100% { top: 16px; } }
 
       /* Interactive product demo */
       .demo-section { padding: 30px 0 100px; background: #fbfcfb; }
@@ -359,6 +386,7 @@
       /* Scroll and entrance states */
       [data-reveal] { opacity: 0; transform: translateY(19px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
       [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+      .feature-card[data-reveal].is-visible:hover, .feature-card[data-reveal].is-visible:focus { transform: translateY(-5px); }
       .feature-card[data-reveal]:nth-child(2), .workflow-step[data-reveal]:nth-child(2) { transition-delay: .07s; }
       .feature-card[data-reveal]:nth-child(3), .workflow-step[data-reveal]:nth-child(3) { transition-delay: .14s; }
       .feature-card[data-reveal]:nth-child(4), .workflow-step[data-reveal]:nth-child(4) { transition-delay: .21s; }
@@ -374,6 +402,7 @@
         .hero-visual { min-height: 400px; }
         .browser-window { transform: scale(.92) rotateY(-5deg); }
         .features-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+        .feature-grid { grid-template-columns: repeat(2, 1fr); }
         .demo-panel { padding: 43px 33px; }
         .demo-layout { grid-template-columns: .8fr 1.2fr; gap: 27px; }
         .usecases-layout { gap: 42px; }
@@ -452,10 +481,10 @@
         .features-top { grid-template-columns: 1fr; gap: 4px; }
         .features-top .section-copy { max-width: 500px; margin-top: 13px; }
         .feature-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 23px; }
-        .feature-card { min-height: 191px; padding: 15px; }
-        .feature-card h3 { margin-top: 12px; font-size: .9rem; }
+        .feature-card { min-height: 260px; padding: 11px; }
+        .feature-preview { height: 100px; }
+        .feature-card h3 { margin-top: 8px; font-size: .9rem; }
         .feature-card p { font-size: .71rem; }
-        .mini-scene { right: 14px; bottom: 13px; left: 14px; }
         .demo-section { padding: 12px 0 68px; }
         .demo-panel { padding: 34px 20px 22px; border-radius: 12px; }
         .demo-layout { grid-template-columns: 1fr; gap: 24px; }
@@ -484,7 +513,7 @@
       }
       @media (max-width: 390px) {
         .feature-grid { grid-template-columns: 1fr; }
-        .feature-card { min-height: 172px; }
+        .feature-card { min-height: 248px; }
         .prompt-list { grid-template-columns: 1fr; }
         .hero-actions .button { padding-inline: 13px; font-size: .81rem; }
         .sim-content { grid-template-columns: .64fr 1.36fr; }
@@ -660,35 +689,76 @@
             <p class="section-copy" data-reveal>Move through everyday QuickBooks workflows with a clear request, a useful draft, and a human review at the center.</p>
           </div>
           <div class="feature-grid">
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 10 12l4 3 6-8M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">01</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-sales">
+                  <div class="scene-invoice">
+                    <div class="scene-invoice-head"><span>INVOICE · DRAFT</span><strong>New sale</strong></div>
+                    <div class="scene-invoice-row"><span>Customer &amp; items</span><b>Review details</b></div>
+                    <div class="scene-invoice-foot"><span>Ready for review</span><span>Open draft ↗</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 10 12l4 3 6-8M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">01 / SALES</span></div>
               <h3>Sales</h3><p>Create customers, invoices, and payments.</p>
-              <div class="mini-scene scene-sales" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </article>
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M9 12h7M9 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">02</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-ledger">
+                  <div class="scene-ledger-head"><span>Recent activity</span><span>Status</span></div>
+                  <div class="scene-ledger-row scene-ledger-row--new"><span>New purchase</span><b>For review</b></div>
+                  <div class="scene-ledger-row"><span>Office supplies</span><b>Review</b></div>
+                  <div class="scene-ledger-row"><span>Monthly transfer</span><b>Recorded</b></div>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M9 12h7M9 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">02 / LEDGER</span></div>
               <h3>Expenses &amp; ledger</h3><p>Record bills, purchases, and transfers.</p>
-              <div class="mini-scene scene-ledger" aria-hidden="true"><span></span><span></span><span></span></div>
             </article>
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">03</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-doc">
+                  <div class="scene-file"><span></span><span></span><span></span><i class="scene-scan-line"></i></div>
+                  <span class="scene-file-tag">Fields ready</span>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V21H6V3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 3.5V8H19" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">03 / DOCUMENTS</span></div>
               <h3>Documents</h3><p>Upload and process checks, statements, and more.</p>
-              <div class="mini-scene scene-doc" aria-hidden="true"><span></span><b></b><span></span></div>
             </article>
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9A7 7 0 0 1 17 6l3 3M4 15l3 3a7 7 0 0 0 11.5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">04</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-matches">
+                  <div class="scene-match-row"><span>Bank transaction</span><strong>Find a match</strong></div>
+                  <span class="scene-match-link"><svg viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="scene-match-row scene-match-row--book"><span>Ledger entry</span><strong>Matched</strong></div>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9A7 7 0 0 1 17 6l3 3M4 15l3 3a7 7 0 0 0 11.5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feature-index">04 / MATCH</span></div>
               <h3>Reconciliation</h3><p>Match and resolve entries with a clearer view.</p>
-              <div class="mini-scene scene-match" aria-hidden="true"><span></span><i></i><span></span></div>
             </article>
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.7 10.7c.8.6 1.2 1.2 1.2 2.3h5c0-1.1.4-1.7 1.2-2.3A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 19h5M10.2 22h3.6M12 6v3M7 8l2 1M17 8l-2 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">05</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-suggestion-list">
+                  <span class="scene-suggestion">Software</span>
+                  <span class="scene-suggestion">Office supplies</span>
+                  <span class="scene-suggestion">Travel</span>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.7 10.7c.8.6 1.2 1.2 1.2 2.3h5c0-1.1.4-1.7 1.2-2.3A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 19h5M10.2 22h3.6M12 6v3M7 8l2 1M17 8l-2 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="feature-index">05 / SUGGESTIONS</span></div>
               <h3>Suggestions</h3><p>Get smart category and payee suggestions.</p>
-              <div class="mini-scene scene-suggestions" aria-hidden="true"><span></span><span></span><span></span></div>
             </article>
-            <article class="feature-card" data-reveal>
-              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9h4v10H4ZM10 19V5h4v14h-4ZM16 19v-7h4v7h-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">06</span></div>
+            <article class="feature-card" data-reveal tabindex="0">
+              <div class="feature-preview" aria-hidden="true">
+                <div class="mini-scene scene-chart">
+                  <div class="scene-chart-head"><span>Profit &amp; loss</span><span>Example</span></div>
+                  <svg viewBox="0 0 180 58" preserveAspectRatio="none">
+                    <path class="scene-chart-grid" d="M0 12H180M0 29H180M0 46H180"/>
+                    <g class="scene-chart-bars"><rect x="14" y="28" width="13" height="23" rx="2"/><rect x="47" y="19" width="13" height="32" rx="2"/><rect x="80" y="24" width="13" height="27" rx="2"/><rect x="113" y="12" width="13" height="39" rx="2"/><rect x="146" y="17" width="13" height="34" rx="2"/></g>
+                    <path class="scene-chart-line" d="m8 39 29-8 29 9 29-19 29 8 29-16 20 3"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="feature-topline"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9h4v10H4ZM10 19V5h4v14h-4ZM16 19v-7h4v7h-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="feature-index">06 / REPORTING</span></div>
               <h3>Reporting</h3><p>Ask questions and get useful reports.</p>
-              <div class="mini-scene scene-report" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </article>
           </div>
         </div>

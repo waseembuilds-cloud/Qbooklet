@@ -81,13 +81,14 @@
       .site-header { position: absolute; z-index: 20; top: 0; right: 0; left: 0; transition: background .25s, box-shadow .25s; }
       .site-header.is-scrolled { position: fixed; background: rgba(7, 23, 19, .94); box-shadow: 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(14px); }
       .nav-row { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-      .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #fff; font-size: 1.15rem; font-weight: 770; letter-spacing: -.045em; }
+      .brand { position: relative; display: block; flex: 0 0 auto; width: 170px; height: 48px; overflow: hidden; }
+      .brand img { position: absolute; top: -16px; left: -29px; width: 228px; max-width: none; height: auto; }
+      .brand-symbol { clip-path: inset(0 66% 0 0); }
+      .brand-wordmark { clip-path: inset(0 0 0 34%); filter: brightness(0) invert(1); }
       .brand-mark {
-        width: 34px; height: 34px; display: grid; place-items: center;
-        border-radius: 10px; background: var(--green); color: #fff;
-        box-shadow: 0 5px 16px rgba(19,165,56,.25);
+        width: 34px; height: 34px; display: block; flex: 0 0 auto;
+        border-radius: 50%; background: url("Assets/QBooklet%20Green%20Book%20Logo.png") no-repeat 20.2% 55% / 620% auto;
       }
-      .brand-mark svg { width: 22px; height: 22px; }
       .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
       .nav-links a { position: relative; color: rgba(255,255,255,.76); font-size: .82rem; font-weight: 560; transition: color .2s; }
       .nav-links a::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: #43d667; transform: scaleX(0); transform-origin: left; transition: transform .2s; content: ""; }
@@ -152,8 +153,7 @@
         animation: assistant-arrive .9s .25s both cubic-bezier(.2,.8,.2,1);
       }
       .assistant-head { display: flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 760; }
-      .assistant-head .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
-      .assistant-head .brand-mark svg { width: 16px; height: 16px; }
+      .assistant-head .brand-mark { width: 24px; height: 24px; }
       .assistant-head .live { margin-left: auto; color: #10a138; font-size: .59rem; font-weight: 650; }
       .assistant-message { margin: 13px 0 0 23px; padding: 10px; border-radius: 7px 7px 2px 7px; background: #eff5ef; color: #34443b; font-size: .63rem; line-height: 1.5; }
       .assistant-progress { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #65746b; font-size: .58rem; }
@@ -353,8 +353,7 @@
       .ledger-line span:last-child { color: #e4ede6; white-space: nowrap; }
       .assistant-sim { padding: 14px; background: #f9fbf9; color: #14221a; }
       .sim-assistant-head { display: flex; align-items: center; gap: 7px; padding-bottom: 11px; border-bottom: 1px solid #e9eee9; font-size: .7rem; font-weight: 740; }
-      .sim-assistant-head .brand-mark { width: 23px; height: 23px; border-radius: 7px; }
-      .sim-assistant-head .brand-mark svg { width: 15px; height: 15px; }
+      .sim-assistant-head .brand-mark { width: 23px; height: 23px; }
       .sim-assistant-head small { margin-left: auto; color: #68786d; font-size: .55rem; font-weight: 550; }
       .chat-area { min-height: 128px; padding-top: 12px; }
       .chat-bubble { width: fit-content; max-width: 93%; margin-left: auto; padding: 9px 10px; border-radius: 8px 8px 2px 8px; background: #e8f0f8; color: #273842; font-size: .62rem; line-height: 1.5; }
@@ -388,7 +387,7 @@
       .integration-card { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 35px; padding: 39px 45px; border: 1px solid #dfece1; border-radius: 13px; background: linear-gradient(110deg, #f1f8f2, #fbfdfb 70%); }
       .integration-heading { display: flex; align-items: center; gap: 18px; }
       .integration-symbol { width: 53px; height: 53px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #cfe7d3; border-radius: 12px; background: #fff; color: #159538; }
-      .integration-symbol svg { width: 29px; height: 29px; }
+      .integration-symbol .brand-mark { width: 34px; height: 34px; }
       .integration-card h2 { margin: 0; font-size: clamp(1.4rem, 2.3vw, 1.9rem); letter-spacing: -.04em; }
       .integration-card p { max-width: 550px; margin: 8px 0 0; color: #5e6f63; font-size: .84rem; line-height: 1.6; }
       .integration-side { padding-left: 30px; border-left: 1px solid #d9e9dc; }
@@ -406,7 +405,6 @@
       .site-footer { padding: 26px 0; background: var(--navy); color: white; }
       .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
       .footer-brand { display: flex; align-items: center; gap: 14px; }
-      .footer-brand .brand { font-size: 1.04rem; }
       .footer-divider { width: 1px; height: 28px; background: rgba(255,255,255,.25); }
       .footer-tagline { color: #afbbb4; font-size: .75rem; }
       .footer-links { display: flex; flex-wrap: wrap; gap: 21px; }
@@ -445,8 +443,6 @@
         .hero-shell { padding-bottom: 74px; }
         .hero-shell::after { top: 330px; right: -220px; width: 330px; height: 330px; }
         .nav-row { min-height: 70px; }
-        .brand { font-size: 1.04rem; }
-        .brand-mark { width: 32px; height: 32px; }
         .nav-cta { display: none; }
         .menu-toggle { display: inline-flex; }
         .nav-links {
@@ -566,12 +562,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="site-header">
       <div class="wrap nav-row">
-        <a class="brand" href="#top" aria-label="QBooklet home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-          <span>QBooklet</span>
-        </a>
+        <a class="brand" href="#top" aria-label="QBooklet home"><img class="brand-symbol" src="Assets/QBooklet%20Green%20Book%20Logo.png" alt=""><img class="brand-wordmark" src="Assets/QBooklet%20Green%20Book%20Logo.png" alt=""></a>
         <nav class="nav-links" id="nav-links" aria-label="Main navigation">
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
@@ -634,7 +625,7 @@
             </div>
             <div class="assistant-card" aria-hidden="true">
               <div class="assistant-head">
-                <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="brand-mark"></span>
                 QBooklet <span class="live">● Ready</span>
               </div>
               <div class="assistant-message" id="hero-message">Create a purchase for $250 at Amazon Web Services.</div>
@@ -832,7 +823,7 @@
                   </div>
                   <div class="assistant-sim">
                     <div class="sim-assistant-head">
-                      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                      <span class="brand-mark" aria-hidden="true"></span>
                       QBooklet <small>Interactive demo</small>
                     </div>
                     <div class="chat-area" aria-live="polite" aria-atomic="true">
@@ -878,7 +869,7 @@
           <div class="integration-card" data-reveal>
             <div>
               <div class="integration-heading">
-                <span class="integration-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <span class="integration-symbol" aria-hidden="true"><span class="brand-mark"></span></span>
                 <div><span class="eyebrow">Built for QuickBooks Online</span><h2 id="integration-title">Stay in your workflow.</h2></div>
               </div>
               <p>QBooklet is designed as a browser side panel for working alongside QuickBooks Online. Explore the experience here with a clearly labeled simulation.</p>
@@ -908,7 +899,7 @@
       <div class="wrap">
         <div class="footer-row">
           <div class="footer-brand">
-            <a class="brand" href="#top" aria-label="QBooklet home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6a7.1 7.1 0 1 0 4.5 12.6l3.9 3.3v-4.1A7.1 7.1 0 0 0 12 3.6Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10.1h6M9 13h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>QBooklet</span></a>
+            <a class="brand" href="#top" aria-label="QBooklet home"><img class="brand-symbol" src="Assets/QBooklet%20Green%20Book%20Logo.png" alt=""><img class="brand-wordmark" src="Assets/QBooklet%20Green%20Book%20Logo.png" alt=""></a>
             <span class="footer-divider" aria-hidden="true"></span>
             <span class="footer-tagline">Work smarter. Close with confidence.</span>
           </div>
